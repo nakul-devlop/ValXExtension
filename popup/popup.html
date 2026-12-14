@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nexus Technology</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <div class="brand">
+          <img src="../icons/icon48.png" alt="Nexus Technology" class="brand-logo" />
+          <div>
+            <h1>Nexus Technology</h1>
+            <p class="subtitle">Land Area &amp; Valuation</p>
+          </div>
+        </div>
+        <button id="clearBtn" class="clear-btn" type="button" title="Clear all values">
+          Clear
+        </button>
+      </header>
+
+      <nav class="tabs" role="tablist">
+        <button
+          id="tabAreaPrice"
+          class="tab active"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-tab="areaPrice"
+        >
+          Area &amp; Price
+        </button>
+        <button
+          id="tabValuation"
+          class="tab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-tab="valuation"
+        >
+          Valuation
+        </button>
+      </nav>
+
+      <section id="panelAreaPrice" class="panel active" role="tabpanel">
+        <div id="totalBox" class="total-box hidden">
+          <span class="total-label">Total Value</span>
+          <strong id="totalValue" class="total-amount">—</strong>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Unit</th>
+                <th class="num">Area</th>
+                <th class="num">Price / Unit</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="panelValuation" class="panel" role="tabpanel">
+        <div class="placeholder">
+          <p class="placeholder-title">Valuation</p>
+          <p class="placeholder-text">Valuation calculator coming soon.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
