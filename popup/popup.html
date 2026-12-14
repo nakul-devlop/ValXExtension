@@ -16,9 +16,15 @@
             <p class="subtitle">Land Area &amp; Valuation</p>
           </div>
         </div>
-        <button id="clearBtn" class="clear-btn" type="button" title="Clear all values">
-          Clear
-        </button>
+        <a
+          href="https://nexustechsolutions.in/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="website-btn"
+          title="Visit Nexus Technology website"
+        >
+          Website &#8599;
+        </a>
       </header>
 
       <nav class="tabs" role="tablist">
@@ -42,12 +48,31 @@
         >
           Valuation
         </button>
+        <button
+          id="tabFloorArea"
+          class="tab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-tab="floorArea"
+        >
+          Floor Area
+        </button>
       </nav>
 
       <section id="panelAreaPrice" class="panel active" role="tabpanel">
-        <div id="totalBox" class="total-box hidden">
-          <span class="total-label">Total Value</span>
-          <strong id="totalValue" class="total-amount">—</strong>
+        <div class="region-bar">
+          <label for="regionSelect" class="region-label">Region</label>
+          <select id="regionSelect" class="region-select">
+            <option value="ahmedabad_central" selected>Ahmedabad/Central</option>
+            <option value="surat_south_gujarat">Surat/South Gujarat</option>
+            <option value="saurashtra">Saurashtra</option>
+            <option value="north_gujarat">North Gujarat</option>
+            <option value="standard_govt">Standard(Govt)</option>
+          </select>
+          <button id="clearBtn" class="clear-btn" type="button" title="Clear all values">
+            Clear
+          </button>
         </div>
 
         <div class="table-wrap">
@@ -68,6 +93,33 @@
         <div class="placeholder">
           <p class="placeholder-title">Valuation</p>
           <p class="placeholder-text">Valuation calculator coming soon.</p>
+        </div>
+      </section>
+
+      <section id="panelFloorArea" class="panel" role="tabpanel">
+        <div class="floor-card">
+          <div class="floor-card-header">
+            <span class="floor-card-title">Room Dimensions</span>
+            <button id="floorClearBtn" class="clear-btn" type="button" title="Clear all rooms">
+              Clear
+            </button>
+          </div>
+
+          <div class="floor-grid-head">
+            <span>Room</span>
+            <span class="num">Length</span>
+            <span></span>
+            <span class="num">Breadth</span>
+            <span class="num">Area</span>
+            <span></span>
+          </div>
+
+          <div id="floorRows" class="floor-rows"></div>
+
+          <div class="floor-result">
+            <span class="floor-result-label">Total Floor Area</span>
+            <strong id="floorAreaResult" class="floor-result-value">—</strong>
+          </div>
         </div>
       </section>
     </main>
