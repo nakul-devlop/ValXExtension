@@ -266,6 +266,331 @@
             </div>
           </div>
 
+          <div id="valuationBungalow" class="valuation-type-panel hidden">
+            <div class="val-section">
+              <div class="val-section-head">
+                <span class="val-section-title">1. Multipliers</span>
+                <button
+                  id="bungalowClearBtn"
+                  class="clear-btn"
+                  type="button"
+                  title="Clear residential bungalow valuation"
+                >
+                  Clear
+                </button>
+              </div>
+
+              <div class="val-tri-grid">
+                <div class="val-field">
+                  <label for="bungalowMultCA" class="val-label">Carpet (CA)</label>
+                  <input
+                    id="bungalowMultCA"
+                    type="number"
+                    value="1"
+                    readonly
+                    class="cell-input val-readonly"
+                  />
+                </div>
+                <div class="val-field">
+                  <label for="bungalowMultBUA" class="val-label">Built-up (BUA)</label>
+                  <input
+                    id="bungalowMultBUA"
+                    type="number"
+                    min="0"
+                    step="any"
+                    value="1.2"
+                    placeholder="1.2"
+                    class="cell-input"
+                  />
+                </div>
+                <div class="val-field">
+                  <label for="bungalowMultSBUA" class="val-label">Super BUA (SBUA)</label>
+                  <input
+                    id="bungalowMultSBUA"
+                    type="number"
+                    min="0"
+                    step="any"
+                    value="1.5"
+                    placeholder="1.5"
+                    class="cell-input"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="val-section">
+              <div class="val-section-head">
+                <span class="val-section-title">2. Documented Area</span>
+              </div>
+
+              <div class="val-field">
+                <label for="bungalowDocArea" class="val-label">Document Construction Area</label>
+                <div class="val-input-row">
+                  <input
+                    id="bungalowDocArea"
+                    type="number"
+                    min="0"
+                    step="any"
+                    placeholder="0"
+                    class="cell-input"
+                  />
+                  <select
+                    id="bungalowDocUnit"
+                    class="val-unit-select"
+                    aria-label="Document Construction Area unit"
+                  ></select>
+                </div>
+              </div>
+
+              <div class="val-field">
+                <label for="bungalowDocAreaType" class="val-label">Document Area Type</label>
+                <select id="bungalowDocAreaType" class="val-unit-select val-full-select"></select>
+              </div>
+
+              <div class="val-breakdown-grid">
+                <div class="val-breakdown-item">
+                  <span>Doc CA</span>
+                  <strong id="bungalowDocCA">0.00 Sq. Ft.</strong>
+                </div>
+                <div class="val-breakdown-item">
+                  <span>Doc BUA</span>
+                  <strong id="bungalowDocBUA">0.00 Sq. Ft.</strong>
+                </div>
+                <div class="val-breakdown-item">
+                  <span>Doc SBUA</span>
+                  <strong id="bungalowDocSBUA">0.00 Sq. Ft.</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="val-section">
+              <div class="val-section-head">
+                <span class="val-section-title">3. Visited Area</span>
+              </div>
+
+              <div class="val-final-inputs">
+                <div class="val-field">
+                  <label for="bungalowVisitArea" class="val-label">Visited Area (Sq. Ft.)</label>
+                  <input
+                    id="bungalowVisitArea"
+                    type="number"
+                    min="0"
+                    step="any"
+                    placeholder="0"
+                    class="cell-input"
+                  />
+                </div>
+                <div class="val-field">
+                  <label for="bungalowVisitAreaType" class="val-label">Visited Area Type</label>
+                  <select id="bungalowVisitAreaType" class="val-unit-select val-full-select"></select>
+                </div>
+              </div>
+
+              <div class="val-breakdown-grid">
+                <div class="val-breakdown-item">
+                  <span>Visited CA</span>
+                  <strong id="bungalowVisitCA">0.00 Sq. Ft.</strong>
+                </div>
+                <div class="val-breakdown-item">
+                  <span>Visited BUA</span>
+                  <strong id="bungalowVisitBUA">0.00 Sq. Ft.</strong>
+                </div>
+                <div class="val-breakdown-item">
+                  <span>Visited SBUA</span>
+                  <strong id="bungalowVisitSBUA">0.00 Sq. Ft.</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="val-section">
+              <div class="val-section-head">
+                <span class="val-section-title">4. Construction Cost</span>
+              </div>
+
+              <div class="val-final-inputs">
+                <div class="val-field">
+                  <label for="bungalowConstructionRate" class="val-label">
+                    Construction Rate (₹ / Sq. Ft.)
+                  </label>
+                  <div class="price-input-wrap">
+                    <span class="currency-prefix">₹</span>
+                    <input
+                      id="bungalowConstructionRate"
+                      type="number"
+                      min="0"
+                      step="any"
+                      placeholder="0"
+                      class="cell-input"
+                    />
+                  </div>
+                </div>
+                <div class="val-field">
+                  <label for="bungalowConstructionAreaSelect" class="val-label">
+                    Select Construction Area
+                  </label>
+                  <select
+                    id="bungalowConstructionAreaSelect"
+                    class="val-unit-select val-full-select"
+                  ></select>
+                </div>
+              </div>
+
+              <div class="val-summary">
+                <div class="val-summary-row">
+                  <span>Selected Area (Sq. Ft.)</span>
+                  <strong id="bungalowConstSelectedArea">0.00</strong>
+                </div>
+                <div class="val-summary-row">
+                  <span>Construction Rate (₹)</span>
+                  <strong id="bungalowConstRateOut">₹ 0.00</strong>
+                </div>
+                <div class="val-summary-row val-summary-highlight">
+                  <span>Construction Valuation</span>
+                  <strong id="bungalowConstValuationOut">₹ 0.00</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="val-section">
+              <div class="val-section-head">
+                <span class="val-section-title">5. Inquiry</span>
+              </div>
+
+              <div class="val-field">
+                <label for="bungalowInquiryOption" class="val-label">Select Inquiry Option</label>
+                <select id="bungalowInquiryOption" class="val-unit-select val-full-select">
+                  <option value="">-- Select Option --</option>
+                  <option value="unit_value">Option 1 - Unit Value</option>
+                  <option value="land_rate">Option 2 - Land Rate</option>
+                </select>
+              </div>
+
+              <div id="bungalowInquiryOpt1" class="val-subpanel hidden">
+                <div class="val-field">
+                  <label for="bungalowUnitValueInput" class="val-label">Unit Value (₹)</label>
+                  <div class="price-input-wrap">
+                    <span class="currency-prefix">₹</span>
+                    <input
+                      id="bungalowUnitValueInput"
+                      type="number"
+                      min="0"
+                      step="any"
+                      placeholder="0"
+                      class="cell-input"
+                    />
+                  </div>
+                </div>
+                <div class="val-summary">
+                  <div class="val-summary-row">
+                    <span>Unit Value (₹)</span>
+                    <strong id="bungalowOpt1UnitVal">₹ 0.00</strong>
+                  </div>
+                  <div class="val-summary-row">
+                    <span>Construction Valuation (₹)</span>
+                    <strong id="bungalowOpt1ConstVal">₹ 0.00</strong>
+                  </div>
+                  <div class="val-summary-row val-summary-highlight">
+                    <span>Land Rate Amount</span>
+                    <strong id="bungalowOpt1LandAmount">₹ 0.00</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div id="bungalowInquiryOpt2" class="val-subpanel hidden">
+                <div class="val-final-inputs">
+                  <div class="val-field">
+                    <label for="bungalowLandRateInput" class="val-label">
+                      Land Rate (₹ / Sq. Ft.)
+                    </label>
+                    <div class="price-input-wrap">
+                      <span class="currency-prefix">₹</span>
+                      <input
+                        id="bungalowLandRateInput"
+                        type="number"
+                        min="0"
+                        step="any"
+                        placeholder="0"
+                        class="cell-input"
+                      />
+                    </div>
+                  </div>
+                  <div class="val-field">
+                    <label for="bungalowInquiryAreaSelect" class="val-label">Select Area</label>
+                    <select
+                      id="bungalowInquiryAreaSelect"
+                      class="val-unit-select val-full-select"
+                    ></select>
+                  </div>
+                </div>
+                <div class="val-summary">
+                  <div class="val-summary-row">
+                    <span>Selected Area (Sq. Ft.)</span>
+                    <strong id="bungalowOpt2SelectedArea">0.00</strong>
+                  </div>
+                  <div class="val-summary-row">
+                    <span>Land Rate (₹ / Sq. Ft.)</span>
+                    <strong id="bungalowOpt2LandRate">₹ 0.00</strong>
+                  </div>
+                  <div class="val-summary-row val-summary-highlight">
+                    <span>Land Value</span>
+                    <strong id="bungalowOpt2LandValue">₹ 0.00</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="val-summary-row val-summary-highlight">
+                <span>Selected Inquiry Value</span>
+                <strong id="bungalowSelectedInquiryValue">₹ 0.00</strong>
+              </div>
+            </div>
+
+            <div class="val-section">
+              <div class="val-section-head">
+                <span class="val-section-title">6. Amenities</span>
+              </div>
+
+              <div class="val-field">
+                <label for="bungalowAmenitiesInput" class="val-label">Amenities Amount (₹)</label>
+                <div class="price-input-wrap">
+                  <span class="currency-prefix">₹</span>
+                  <input
+                    id="bungalowAmenitiesInput"
+                    type="number"
+                    min="0"
+                    step="any"
+                    placeholder="0"
+                    class="cell-input"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="val-section">
+              <div class="val-section-head">
+                <span class="val-section-title">7. Final Valuation</span>
+              </div>
+
+              <div class="val-summary">
+                <div class="val-summary-row">
+                  <span>Construction Cost (₹)</span>
+                  <strong id="bungalowFinalConstCost">₹ 0.00</strong>
+                </div>
+                <div class="val-summary-row">
+                  <span>Selected Inquiry Value (₹)</span>
+                  <strong id="bungalowFinalInquiryVal">₹ 0.00</strong>
+                </div>
+                <div class="val-summary-row">
+                  <span>Amenities (₹)</span>
+                  <strong id="bungalowFinalAmenities">₹ 0.00</strong>
+                </div>
+                <div class="floor-result val-final-total">
+                  <span class="floor-result-label">Total Residential Valuation</span>
+                  <strong id="bungalowFinalTotal" class="floor-result-value">₹ 0.00</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
           <div id="valuationPlaceholder" class="val-empty hidden">
             <p class="placeholder-title">Coming Soon</p>
             <p class="placeholder-text">Valuation calculator for this property type will be added next.</p>
