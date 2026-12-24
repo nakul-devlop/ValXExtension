@@ -36,7 +36,7 @@ const propertyTypeSelect = document.getElementById("propertyTypeSelect");
 const valuationForm = document.getElementById("valuationForm");
 const valuationLandEl = document.getElementById("valuationLand");
 const valuationBungalowEl = document.getElementById("valuationBungalow");
-const valuationPlaceholderEl = document.getElementById("valuationPlaceholder");
+const valuationOfficeEl = document.getElementById("valuationOffice");
 
 const landClearBtn = document.getElementById("landClearBtn");
 const landDocGrossAreaInput = document.getElementById("landDocGrossArea");
@@ -727,15 +727,180 @@ function initBungalowValuation() {
   resetBungalowValuation();
 }
 
+const officeClearBtn = document.getElementById("officeClearBtn");
+const officeMultBUAInput = document.getElementById("officeMultBUA");
+const officeMultSBUAInput = document.getElementById("officeMultSBUA");
+const officeDocAreaInput = document.getElementById("officeDocArea");
+const officeDocUnitSelect = document.getElementById("officeDocUnit");
+const officeDocCAEl = document.getElementById("officeDocCA");
+const officeDocBUAEl = document.getElementById("officeDocBUA");
+const officeDocSBUAEl = document.getElementById("officeDocSBUA");
+const officeVisitAreaInput = document.getElementById("officeVisitArea");
+const officeVisitCAEl = document.getElementById("officeVisitCA");
+const officeInquiryOptionSelect = document.getElementById("officeInquiryOption");
+const officeInquiryOpt1El = document.getElementById("officeInquiryOpt1");
+const officeInquiryOpt2El = document.getElementById("officeInquiryOpt2");
+const officeUnitValueInput = document.getElementById("officeUnitValueInput");
+const officeInquiryAreaSelect = document.getElementById("officeInquiryAreaSelect");
+const officeOpt1UnitValEl = document.getElementById("officeOpt1UnitVal");
+const officeOpt1SelectedAreaEl = document.getElementById("officeOpt1SelectedArea");
+const officeOpt1AmountEl = document.getElementById("officeOpt1Amount");
+const officeRatePerSqFtInput = document.getElementById("officeRatePerSqFtInput");
+const officeOpt2AmountEl = document.getElementById("officeOpt2Amount");
+const officeSelectedInquiryAmountEl = document.getElementById("officeSelectedInquiryAmount");
+const officeCostAreaSelect = document.getElementById("officeCostAreaSelect");
+const officeCostSelectedAreaEl = document.getElementById("officeCostSelectedArea");
+const officeCostInquiryAmountEl = document.getElementById("officeCostInquiryAmount");
+const officeCostOutEl = document.getElementById("officeCostOut");
+const officeAmenitiesInput = document.getElementById("officeAmenitiesInput");
+const officeFinalCostEl = document.getElementById("officeFinalCost");
+const officeFinalAmenitiesEl = document.getElementById("officeFinalAmenities");
+const officeFinalTotalEl = document.getElementById("officeFinalTotal");
+
+const OFFICE_AREA_OPTIONS = [
+  { key: "", label: "-- Select Area --" },
+  { key: "docCA", label: "Documented CA" },
+  { key: "docBUA", label: "Documented BUA" },
+  { key: "docSBUA", label: "Documented SBUA" },
+  { key: "visitCA", label: "Visited CA" }
+];
+
+const officeState = {
+  docCA: 0,
+  docBUA: 0,
+  docSBUA: 0,
+  visitCA: 0,
+  selectedInquiryAmount: 0,
+  cost: 0
+};
+
+function recalculateOfficeFinal() {
+  const cost = officeState.cost;
+  const amenities = parseNonNegativeNumber(officeAmenitiesInput.value);
+  const finalTotal = cost + amenities;
+
+  officeFinalCostEl.textContent = `₹ ${formatIndianCurrencyNumber(cost)}`;
+  officeFinalAmenitiesEl.textContent = `₹ ${formatIndianCurrencyNumber(amenities)}`;
+  officeFinalTotalEl.textContent = `₹ ${formatIndianCurrencyNumber(finalTotal)}`;
+}
+
+function recalculateOfficeCost() {
+  const areaKey = officeCostAreaSelect.value;
+  const selectedArea = areaKey ? officeState[areaKey] || 0 : 0;
+  const inquiryAmount = officeState.selectedInquiryAmount;
+  const cost = selectedArea * inquiryAmount;
+
+  officeState.cost = cost;
+  officeCostSelectedAreaEl.textContent = formatIndianCurrencyNumber(selectedArea);
+  officeCostInquiryAmountEl.textContent = `₹ ${formatIndianCurrencyNumber(inquiryAmount)}`;
+  officeCostOutEl.textContent = `₹ ${formatIndianCurrencyNumber(cost)}`;
+
+  recalculateOfficeFinal();
+}
+
+function recalculateOfficeInquiry() {
+  const option = officeInquiryOptionSelect.value;
+  officeInquiryOpt1El.classList.toggle("hidden", option !== "unit_value");
+  officeInquiryOpt2El.classList.toggle("hidden", option !== "sqft_value");
+
+  let selectedInquiryAmount = 0;
+
+  if (option === "unit_value") {
+    const unitValue = parseNonNegativeNumber(officeUnitValueInput.value);
+    const areaKey = officeInquiryAreaSelect.value;
+    const selectedArea = areaKey ? officeState[areaKey] || 0 : 0;
+    const amount = selectedArea > 0 ? unitValue / selectedArea : 0;
+
+    officeOpt1UnitValEl.textContent = `₹ ${formatIndianCurrencyNumber(unitValue)}`;
+    officeOpt1SelectedAreaEl.textContent = formatIndianCurrencyNumber(selectedArea);
+    officeOpt1AmountEl.textContent = `₹ ${formatIndianCurrencyNumber(amount)}`;
+    selectedInquiryAmount = amount;
+  } else if (option === "sqft_value") {
+    const rate = parseNonNegativeNumber(officeRatePerSqFtInput.value);
+    officeOpt2AmountEl.textContent = `₹ ${formatIndianCurrencyNumber(rate)}`;
+    selectedInquiryAmount = rate;
+  }
+
+  officeState.selectedInquiryAmount = selectedInquiryAmount;
+  officeSelectedInquiryAmountEl.textContent = `₹ ${formatIndianCurrencyNumber(selectedInquiryAmount)}`;
+  recalculateOfficeCost();
+}
+
+function recalculateOfficeDocumentedArea() {
+  const buaMult = parseNonNegativeNumber(officeMultBUAInput.value);
+  const sbuaMult = parseNonNegativeNumber(officeMultSBUAInput.value);
+  const enteredArea = parseNonNegativeNumber(officeDocAreaInput.value);
+
+  const docCA = convertAreaToSqFt(enteredArea, officeDocUnitSelect.value);
+  const docBUA = docCA * buaMult;
+  const docSBUA = docCA * sbuaMult;
+
+  officeState.docCA = docCA;
+  officeState.docBUA = docBUA;
+  officeState.docSBUA = docSBUA;
+
+  officeDocCAEl.textContent = `${formatIndianCurrencyNumber(docCA)} Sq. Ft.`;
+  officeDocBUAEl.textContent = `${formatIndianCurrencyNumber(docBUA)} Sq. Ft.`;
+  officeDocSBUAEl.textContent = `${formatIndianCurrencyNumber(docSBUA)} Sq. Ft.`;
+
+  recalculateOfficeInquiry();
+}
+
+function recalculateOfficeVisitedArea() {
+  const visitCA = parseNonNegativeNumber(officeVisitAreaInput.value);
+  officeState.visitCA = visitCA;
+  officeVisitCAEl.textContent = `${formatIndianCurrencyNumber(visitCA)} Sq. Ft.`;
+
+  recalculateOfficeInquiry();
+}
+
+function resetOfficeValuation() {
+  officeMultBUAInput.value = "1.2";
+  officeMultSBUAInput.value = "1.5";
+  officeDocAreaInput.value = "";
+  officeDocUnitSelect.value = "sq_ft";
+  officeVisitAreaInput.value = "";
+  officeInquiryOptionSelect.value = "";
+  officeUnitValueInput.value = "";
+  officeInquiryAreaSelect.value = "";
+  officeRatePerSqFtInput.value = "";
+  officeCostAreaSelect.value = "";
+  officeAmenitiesInput.value = "";
+
+  recalculateOfficeDocumentedArea();
+  recalculateOfficeVisitedArea();
+}
+
+function initOfficeValuation() {
+  populateValuationUnitSelect(officeDocUnitSelect, "sq_ft");
+  populateSelectOptions(officeInquiryAreaSelect, OFFICE_AREA_OPTIONS, "");
+  populateSelectOptions(officeCostAreaSelect, OFFICE_AREA_OPTIONS, "");
+
+  officeMultBUAInput.addEventListener("input", recalculateOfficeDocumentedArea);
+  officeMultSBUAInput.addEventListener("input", recalculateOfficeDocumentedArea);
+  officeDocAreaInput.addEventListener("input", recalculateOfficeDocumentedArea);
+  officeDocUnitSelect.addEventListener("change", recalculateOfficeDocumentedArea);
+
+  officeVisitAreaInput.addEventListener("input", recalculateOfficeVisitedArea);
+
+  officeInquiryOptionSelect.addEventListener("change", recalculateOfficeInquiry);
+  officeUnitValueInput.addEventListener("input", recalculateOfficeInquiry);
+  officeInquiryAreaSelect.addEventListener("change", recalculateOfficeInquiry);
+  officeRatePerSqFtInput.addEventListener("input", recalculateOfficeInquiry);
+
+  officeCostAreaSelect.addEventListener("change", recalculateOfficeCost);
+  officeAmenitiesInput.addEventListener("input", recalculateOfficeFinal);
+  officeClearBtn.addEventListener("click", resetOfficeValuation);
+
+  resetOfficeValuation();
+}
+
 function updateValuationView() {
   const propertyType = propertyTypeSelect.value;
   valuationForm.dataset.propertyType = propertyType;
   valuationLandEl.classList.toggle("hidden", propertyType !== "land");
   valuationBungalowEl.classList.toggle("hidden", propertyType !== "residential_bunglow");
-  valuationPlaceholderEl.classList.toggle(
-    "hidden",
-    propertyType === "land" || propertyType === "residential_bunglow"
-  );
+  valuationOfficeEl.classList.toggle("hidden", propertyType !== "residential_flat_office");
 }
 
 propertyTypeSelect.addEventListener("change", updateValuationView);
@@ -745,4 +910,5 @@ applyRegion(regionSelect.value);
 resetFloorRows();
 initLandValuation();
 initBungalowValuation();
+initOfficeValuation();
 updateValuationView();

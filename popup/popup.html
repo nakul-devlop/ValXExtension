@@ -591,9 +591,273 @@
             </div>
           </div>
 
-          <div id="valuationPlaceholder" class="val-empty hidden">
-            <p class="placeholder-title">Coming Soon</p>
-            <p class="placeholder-text">Valuation calculator for this property type will be added next.</p>
+          <div id="valuationOffice" class="valuation-type-panel hidden">
+            <div class="val-section">
+              <div class="val-section-head">
+                <span class="val-section-title">1. Multipliers</span>
+                <button
+                  id="officeClearBtn"
+                  class="clear-btn"
+                  type="button"
+                  title="Clear residential flat/office valuation"
+                >
+                  Clear
+                </button>
+              </div>
+
+              <div class="val-tri-grid">
+                <div class="val-field">
+                  <label for="officeMultCA" class="val-label">Carpet (CA)</label>
+                  <input
+                    id="officeMultCA"
+                    type="number"
+                    value="1"
+                    readonly
+                    class="cell-input val-readonly"
+                  />
+                </div>
+                <div class="val-field">
+                  <label for="officeMultBUA" class="val-label">Built-up (BUA)</label>
+                  <input
+                    id="officeMultBUA"
+                    type="number"
+                    min="0"
+                    step="any"
+                    value="1.2"
+                    placeholder="0"
+                    class="cell-input"
+                  />
+                </div>
+                <div class="val-field">
+                  <label for="officeMultSBUA" class="val-label">Super BUA (SBUA)</label>
+                  <input
+                    id="officeMultSBUA"
+                    type="number"
+                    min="0"
+                    step="any"
+                    value="1.5"
+                    placeholder="0"
+                    class="cell-input"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="val-section">
+              <div class="val-section-head">
+                <span class="val-section-title">2. Documented Area</span>
+              </div>
+
+              <div class="val-field">
+                <label for="officeDocArea" class="val-label">Documented Area (CA)</label>
+                <div class="val-input-row">
+                  <input
+                    id="officeDocArea"
+                    type="number"
+                    min="0"
+                    step="any"
+                    placeholder="0"
+                    class="cell-input"
+                  />
+                  <select
+                    id="officeDocUnit"
+                    class="val-unit-select"
+                    aria-label="Documented Area unit"
+                  ></select>
+                </div>
+              </div>
+
+              <div class="val-breakdown-grid">
+                <div class="val-breakdown-item">
+                  <span>Doc CA</span>
+                  <strong id="officeDocCA">0.00 Sq. Ft.</strong>
+                </div>
+                <div class="val-breakdown-item">
+                  <span>Doc BUA</span>
+                  <strong id="officeDocBUA">0.00 Sq. Ft.</strong>
+                </div>
+                <div class="val-breakdown-item">
+                  <span>Doc SBUA</span>
+                  <strong id="officeDocSBUA">0.00 Sq. Ft.</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="val-section">
+              <div class="val-section-head">
+                <span class="val-section-title">3. Visited Area</span>
+              </div>
+
+              <div class="val-field">
+                <label for="officeVisitArea" class="val-label">Visited Area (CA) (Sq. Ft.)</label>
+                <input
+                  id="officeVisitArea"
+                  type="number"
+                  min="0"
+                  step="any"
+                  placeholder="0"
+                  class="cell-input"
+                />
+              </div>
+
+              <div class="val-converted">
+                <span>Visited CA:</span>
+                <strong id="officeVisitCA">0.00 Sq. Ft.</strong>
+              </div>
+            </div>
+
+            <div class="val-section">
+              <div class="val-section-head">
+                <span class="val-section-title">4. Inquiry</span>
+              </div>
+
+              <div class="val-field">
+                <label for="officeInquiryOption" class="val-label">Select Inquiry Option</label>
+                <select id="officeInquiryOption" class="val-unit-select val-full-select">
+                  <option value="">-- Select Option --</option>
+                  <option value="unit_value">Option 1 - Unit Value</option>
+                  <option value="sqft_value">Option 2 - Sq. Ft. Value</option>
+                </select>
+              </div>
+
+              <div id="officeInquiryOpt1" class="val-subpanel hidden">
+                <div class="val-final-inputs">
+                  <div class="val-field">
+                    <label for="officeUnitValueInput" class="val-label">Unit Value (₹)</label>
+                    <div class="price-input-wrap">
+                      <span class="currency-prefix">₹</span>
+                      <input
+                        id="officeUnitValueInput"
+                        type="number"
+                        min="0"
+                        step="any"
+                        placeholder="0"
+                        class="cell-input"
+                      />
+                    </div>
+                  </div>
+                  <div class="val-field">
+                    <label for="officeInquiryAreaSelect" class="val-label">Select Area</label>
+                    <select
+                      id="officeInquiryAreaSelect"
+                      class="val-unit-select val-full-select"
+                    ></select>
+                  </div>
+                </div>
+                <div class="val-summary">
+                  <div class="val-summary-row">
+                    <span>Unit Value (₹)</span>
+                    <strong id="officeOpt1UnitVal">₹ 0.00</strong>
+                  </div>
+                  <div class="val-summary-row">
+                    <span>Selected Area (Sq. Ft.)</span>
+                    <strong id="officeOpt1SelectedArea">0.00</strong>
+                  </div>
+                  <div class="val-summary-row val-summary-highlight">
+                    <span>Amount (₹ / Sq. Ft.)</span>
+                    <strong id="officeOpt1Amount">₹ 0.00</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div id="officeInquiryOpt2" class="val-subpanel hidden">
+                <div class="val-field">
+                  <label for="officeRatePerSqFtInput" class="val-label">
+                    Rate Per Sq. Ft. (₹)
+                  </label>
+                  <div class="price-input-wrap">
+                    <span class="currency-prefix">₹</span>
+                    <input
+                      id="officeRatePerSqFtInput"
+                      type="number"
+                      min="0"
+                      step="any"
+                      placeholder="0"
+                      class="cell-input"
+                    />
+                  </div>
+                </div>
+                <div class="val-summary">
+                  <div class="val-summary-row val-summary-highlight">
+                    <span>Amount (₹ / Sq. Ft.)</span>
+                    <strong id="officeOpt2Amount">₹ 0.00</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="val-summary-row val-summary-highlight">
+                <span>Selected Inquiry Amount (₹ / Sq. Ft.)</span>
+                <strong id="officeSelectedInquiryAmount">₹ 0.00</strong>
+              </div>
+            </div>
+
+            <div class="val-section">
+              <div class="val-section-head">
+                <span class="val-section-title">5. Cost</span>
+              </div>
+
+              <div class="val-field">
+                <label for="officeCostAreaSelect" class="val-label">Select Area (Sq. Ft.)</label>
+                <select id="officeCostAreaSelect" class="val-unit-select val-full-select"></select>
+              </div>
+
+              <div class="val-summary">
+                <div class="val-summary-row">
+                  <span>Selected Area (Sq. Ft.)</span>
+                  <strong id="officeCostSelectedArea">0.00</strong>
+                </div>
+                <div class="val-summary-row">
+                  <span>Inquiry Amount (₹ / Sq. Ft.)</span>
+                  <strong id="officeCostInquiryAmount">₹ 0.00</strong>
+                </div>
+                <div class="val-summary-row val-summary-highlight">
+                  <span>Cost (₹)</span>
+                  <strong id="officeCostOut">₹ 0.00</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="val-section">
+              <div class="val-section-head">
+                <span class="val-section-title">6. Amenities</span>
+              </div>
+
+              <div class="val-field">
+                <label for="officeAmenitiesInput" class="val-label">Amenities Amount (₹)</label>
+                <div class="price-input-wrap">
+                  <span class="currency-prefix">₹</span>
+                  <input
+                    id="officeAmenitiesInput"
+                    type="number"
+                    min="0"
+                    step="any"
+                    placeholder="0"
+                    class="cell-input"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="val-section">
+              <div class="val-section-head">
+                <span class="val-section-title">7. Final Valuation</span>
+              </div>
+
+              <div class="val-summary">
+                <div class="val-summary-row">
+                  <span>Cost (₹)</span>
+                  <strong id="officeFinalCost">₹ 0.00</strong>
+                </div>
+                <div class="val-summary-row">
+                  <span>Amenities (₹)</span>
+                  <strong id="officeFinalAmenities">₹ 0.00</strong>
+                </div>
+                <div class="floor-result val-final-total">
+                  <span class="floor-result-label">Final Office Valuation</span>
+                  <strong id="officeFinalTotal" class="floor-result-value">₹ 0.00</strong>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
