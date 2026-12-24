@@ -90,9 +90,186 @@
       </section>
 
       <section id="panelValuation" class="panel" role="tabpanel">
-        <div class="placeholder">
-          <p class="placeholder-title">Valuation</p>
-          <p class="placeholder-text">Valuation calculator coming soon.</p>
+        <div class="region-bar">
+          <label for="propertyTypeSelect" class="region-label">Property Type</label>
+          <select id="propertyTypeSelect" class="region-select">
+            <option value="land" selected>Land</option>
+            <option value="residential_bunglow">Residential Bunglow</option>
+            <option value="residential_flat_office">Residential Flat/Office</option>
+          </select>
+        </div>
+
+        <div id="valuationForm" class="valuation-card">
+          <div id="valuationLand" class="valuation-type-panel">
+            <div class="val-section">
+              <div class="val-section-head">
+                <span class="val-section-title">1. Document Area</span>
+                <button id="landClearBtn" class="clear-btn" type="button" title="Clear land valuation">
+                  Clear
+                </button>
+              </div>
+
+              <div class="val-field">
+                <label for="landDocGrossArea" class="val-label">Document Gross Area</label>
+                <div class="val-input-row">
+                  <input
+                    id="landDocGrossArea"
+                    type="number"
+                    min="0"
+                    step="any"
+                    placeholder="0"
+                    class="cell-input"
+                  />
+                  <select
+                    id="landDocGrossUnit"
+                    class="val-unit-select"
+                    aria-label="Document Gross Area unit"
+                  ></select>
+                </div>
+                <div class="val-converted">
+                  <span>Converted Area:</span>
+                  <strong id="landDocGrossSqFt">0.00 Sq. Ft.</strong>
+                </div>
+              </div>
+
+              <div class="val-field">
+                <label for="landDocNetArea" class="val-label">Document Net Area</label>
+                <div class="val-input-row">
+                  <input
+                    id="landDocNetArea"
+                    type="number"
+                    min="0"
+                    step="any"
+                    placeholder="0"
+                    class="cell-input"
+                  />
+                  <select
+                    id="landDocNetUnit"
+                    class="val-unit-select"
+                    aria-label="Document Net Area unit"
+                  ></select>
+                </div>
+                <div class="val-converted">
+                  <span>Converted Area:</span>
+                  <strong id="landDocNetSqFt">0.00 Sq. Ft.</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="val-section">
+              <div class="val-section-head">
+                <span class="val-section-title">2. Visit Area</span>
+              </div>
+
+              <div class="val-field">
+                <label for="landVisitNetArea" class="val-label">Visit Net Area</label>
+                <div class="val-input-row">
+                  <input
+                    id="landVisitNetArea"
+                    type="number"
+                    min="0"
+                    step="any"
+                    placeholder="0"
+                    class="cell-input"
+                  />
+                  <select
+                    id="landVisitNetUnit"
+                    class="val-unit-select"
+                    aria-label="Visit Net Area unit"
+                  ></select>
+                </div>
+                <div class="val-converted">
+                  <span>Converted Area:</span>
+                  <strong id="landVisitNetSqFt">0.00 Sq. Ft.</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="val-section">
+              <div class="val-section-head">
+                <span class="val-section-title">3. Enquiry Rate</span>
+              </div>
+
+              <div class="val-field">
+                <label for="landEnquiryRate" class="val-label">Enquiry Rate</label>
+                <div class="val-input-row">
+                  <div class="price-input-wrap">
+                    <span class="currency-prefix">₹</span>
+                    <input
+                      id="landEnquiryRate"
+                      type="number"
+                      min="0"
+                      step="any"
+                      placeholder="0"
+                      class="cell-input"
+                    />
+                  </div>
+                  <select
+                    id="landEnquiryUnit"
+                    class="val-unit-select"
+                    aria-label="Enquiry Rate unit"
+                  ></select>
+                </div>
+                <div class="val-converted">
+                  <span>Converted Enquiry Rate:</span>
+                  <strong id="landEnquiryRateSqFt">₹ 0.00 / Sq. Ft.</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="val-section">
+              <div class="val-section-head">
+                <span class="val-section-title">4. Final Land Valuation</span>
+              </div>
+
+              <div class="val-final-inputs">
+                <div class="val-field">
+                  <label for="landAdoptedRate" class="val-label">Adopted Rate (₹ / Sq. Ft.)</label>
+                  <div class="price-input-wrap">
+                    <span class="currency-prefix">₹</span>
+                    <input
+                      id="landAdoptedRate"
+                      type="number"
+                      min="0"
+                      step="any"
+                      placeholder="0"
+                      class="cell-input"
+                    />
+                  </div>
+                </div>
+
+                <div class="val-field">
+                  <label for="landSelectedAreaType" class="val-label">Select Area</label>
+                  <select id="landSelectedAreaType" class="val-unit-select val-full-select">
+                    <option value="">-- Select Area --</option>
+                    <option value="docNet">Document Net</option>
+                    <option value="docGross">Document Gross</option>
+                    <option value="visitNet">Visit Net</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="val-summary">
+                <div class="val-summary-row">
+                  <span>Selected Area (Sq. Ft.)</span>
+                  <strong id="landFinalSelectedArea">0.00</strong>
+                </div>
+                <div class="val-summary-row">
+                  <span>Adopted Rate (₹)</span>
+                  <strong id="landFinalAdoptedRate">₹ 0.00</strong>
+                </div>
+                <div class="floor-result val-final-total">
+                  <span class="floor-result-label">Final Land Valuation</span>
+                  <strong id="landFinalValuation" class="floor-result-value">₹ 0.00</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="valuationPlaceholder" class="val-empty hidden">
+            <p class="placeholder-title">Coming Soon</p>
+            <p class="placeholder-text">Valuation calculator for this property type will be added next.</p>
+          </div>
         </div>
       </section>
 

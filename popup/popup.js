@@ -32,6 +32,29 @@ const clearBtn = document.getElementById("clearBtn");
 const floorRowsContainer = document.getElementById("floorRows");
 const floorAreaResultEl = document.getElementById("floorAreaResult");
 const floorClearBtn = document.getElementById("floorClearBtn");
+const propertyTypeSelect = document.getElementById("propertyTypeSelect");
+const valuationForm = document.getElementById("valuationForm");
+const valuationLandEl = document.getElementById("valuationLand");
+const valuationPlaceholderEl = document.getElementById("valuationPlaceholder");
+
+const landClearBtn = document.getElementById("landClearBtn");
+const landDocGrossAreaInput = document.getElementById("landDocGrossArea");
+const landDocGrossUnitSelect = document.getElementById("landDocGrossUnit");
+const landDocGrossSqFtEl = document.getElementById("landDocGrossSqFt");
+const landDocNetAreaInput = document.getElementById("landDocNetArea");
+const landDocNetUnitSelect = document.getElementById("landDocNetUnit");
+const landDocNetSqFtEl = document.getElementById("landDocNetSqFt");
+const landVisitNetAreaInput = document.getElementById("landVisitNetArea");
+const landVisitNetUnitSelect = document.getElementById("landVisitNetUnit");
+const landVisitNetSqFtEl = document.getElementById("landVisitNetSqFt");
+const landEnquiryRateInput = document.getElementById("landEnquiryRate");
+const landEnquiryUnitSelect = document.getElementById("landEnquiryUnit");
+const landEnquiryRateSqFtEl = document.getElementById("landEnquiryRateSqFt");
+const landAdoptedRateInput = document.getElementById("landAdoptedRate");
+const landSelectedAreaTypeSelect = document.getElementById("landSelectedAreaType");
+const landFinalSelectedAreaEl = document.getElementById("landFinalSelectedArea");
+const landFinalAdoptedRateEl = document.getElementById("landFinalAdoptedRate");
+const landFinalValuationEl = document.getElementById("landFinalValuation");
 
 const areaInputs = new Map();
 const priceInputs = new Map();
@@ -318,6 +341,151 @@ function resetFloorRows() {
 
 floorClearBtn.addEventListener("click", resetFloorRows);
 
+const SQ_FT_PER_HECTARE = 107639.1042;
+
+const VALUATION_AREA_UNITS = [
+  { key: "sq_m", label: "Square Meter", factor: 10000 },
+  { key: "sq_yd", label: "Square Yard", factor: 11959.9005 },
+  { key: "sq_ft", label: "Square Feet", factor: SQ_FT_PER_HECTARE },
+  { key: "acre", label: "Acre", factor: 2.4711 },
+  { key: "hectare", label: "Hectare", factor: 1 }
+];
+
+const valuationUnitFactorMap = new Map(
+  VALUATION_AREA_UNITS.map((unit) => [unit.key, unit.factor])
+);
+
+const landAreasSqFt = {
+  docGross: 0,
+  docNet: 0,
+  visitNet: 0
+};
+
+function parseNonNegativeNumber(rawValue) {
+  if (typeof rawValue !== "string" || rawValue.trim() === "") return 0;
+  const parsed = parseFloat(rawValue);
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
+}
+
+function formatIndianCurrencyNumber(value) {
+  const safeValue = Number.isFinite(value) ? value : 0;
+  return safeValue.toLocaleString("en-IN", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+}
+
+function convertAreaToSqFt(area, unitKey) {
+  const factor = valuationUnitFactorMap.get(unitKey) || SQ_FT_PER_HECTARE;
+  return area * (SQ_FT_PER_HECTARE / factor);
+}
+
+function convertRateToSqFt(rate, unitKey) {
+  const factor = valuationUnitFactorMap.get(unitKey) || SQ_FT_PER_HECTARE;
+  return rate * (factor / SQ_FT_PER_HECTARE);
+}
+
+function populateValuationUnitSelect(selectEl, defaultUnit = "sq_ft") {
+  selectEl.innerHTML = "";
+  for (const unit of VALUATION_AREA_UNITS) {
+    const option = document.createElement("option");
+    option.value = unit.key;
+    option.textContent = unit.label;
+    if (unit.key === defaultUnit) option.selected = true;
+    selectEl.appendChild(option);
+  }
+}
+
+function recalculateFinalLandValuation() {
+  const selectedKey = landSelectedAreaTypeSelect.value;
+  const selectedArea = selectedKey ? landAreasSqFt[selectedKey] || 0 : 0;
+  const adoptedRate = parseNonNegativeNumber(landAdoptedRateInput.value);
+  const finalValuation = selectedArea * adoptedRate;
+
+  landFinalSelectedAreaEl.textContent = formatIndianCurrencyNumber(selectedArea);
+  landFinalAdoptedRateEl.textContent = `₹ ${formatIndianCurrencyNumber(adoptedRate)}`;
+  landFinalValuationEl.textContent = `₹ ${formatIndianCurrencyNumber(finalValuation)}`;
+}
+
+const landAreaFields = [
+  {
+    key: "docGross",
+    areaInput: landDocGrossAreaInput,
+    unitSelect: landDocGrossUnitSelect,
+    outputEl: landDocGrossSqFtEl
+  },
+  {
+    key: "docNet",
+    areaInput: landDocNetAreaInput,
+    unitSelect: landDocNetUnitSelect,
+    outputEl: landDocNetSqFtEl
+  },
+  {
+    key: "visitNet",
+    areaInput: landVisitNetAreaInput,
+    unitSelect: landVisitNetUnitSelect,
+    outputEl: landVisitNetSqFtEl
+  }
+];
+
+function updateLandAreaField(field) {
+  const area = parseNonNegativeNumber(field.areaInput.value);
+  const converted = convertAreaToSqFt(area, field.unitSelect.value);
+  landAreasSqFt[field.key] = converted;
+  field.outputEl.textContent = `${formatIndianCurrencyNumber(converted)} Sq. Ft.`;
+  recalculateFinalLandValuation();
+}
+
+function updateLandEnquiryRate() {
+  const rate = parseNonNegativeNumber(landEnquiryRateInput.value);
+  const convertedRate = convertRateToSqFt(rate, landEnquiryUnitSelect.value);
+  landEnquiryRateSqFtEl.textContent = `₹ ${formatIndianCurrencyNumber(convertedRate)} / Sq. Ft.`;
+  landAdoptedRateInput.value = convertedRate > 0 ? String(Number(convertedRate.toFixed(2))) : "";
+  recalculateFinalLandValuation();
+}
+
+function resetLandValuation() {
+  for (const field of landAreaFields) {
+    field.areaInput.value = "";
+    field.unitSelect.value = "sq_ft";
+    updateLandAreaField(field);
+  }
+  landEnquiryRateInput.value = "";
+  landEnquiryUnitSelect.value = "sq_ft";
+  landSelectedAreaTypeSelect.value = "";
+  updateLandEnquiryRate();
+}
+
+function initLandValuation() {
+  for (const field of landAreaFields) {
+    populateValuationUnitSelect(field.unitSelect, "sq_ft");
+    field.areaInput.addEventListener("input", () => updateLandAreaField(field));
+    field.unitSelect.addEventListener("change", () => updateLandAreaField(field));
+  }
+
+  populateValuationUnitSelect(landEnquiryUnitSelect, "sq_ft");
+  landEnquiryRateInput.addEventListener("input", updateLandEnquiryRate);
+  landEnquiryUnitSelect.addEventListener("change", updateLandEnquiryRate);
+
+  landAdoptedRateInput.addEventListener("input", recalculateFinalLandValuation);
+  landSelectedAreaTypeSelect.addEventListener("change", recalculateFinalLandValuation);
+  landClearBtn.addEventListener("click", resetLandValuation);
+
+  resetLandValuation();
+}
+
+function updateValuationView() {
+  const propertyType = propertyTypeSelect.value;
+  valuationForm.dataset.propertyType = propertyType;
+  const isLand = propertyType === "land";
+  valuationLandEl.classList.toggle("hidden", !isLand);
+  valuationPlaceholderEl.classList.toggle("hidden", isLand);
+}
+
+propertyTypeSelect.addEventListener("change", updateValuationView);
+
 buildTable();
 applyRegion(regionSelect.value);
 resetFloorRows();
+initLandValuation();
+updateValuationView();
