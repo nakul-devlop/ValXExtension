@@ -127,7 +127,16 @@
                   ></select>
                 </div>
                 <div class="val-converted">
-                  <span>Converted Area:</span>
+                  <label class="val-tick-wrap">
+                    <input
+                      type="radio"
+                      name="landAreaChoice"
+                      value="docGross"
+                      class="val-tick-input"
+                      aria-label="Select Document Gross Area"
+                    />
+                    <span>Converted Area:</span>
+                  </label>
                   <strong id="landDocGrossSqFt">0.00 Sq. Ft.</strong>
                 </div>
               </div>
@@ -150,7 +159,16 @@
                   ></select>
                 </div>
                 <div class="val-converted">
-                  <span>Converted Area:</span>
+                  <label class="val-tick-wrap">
+                    <input
+                      type="radio"
+                      name="landAreaChoice"
+                      value="docNet"
+                      class="val-tick-input"
+                      aria-label="Select Document Net Area"
+                    />
+                    <span>Converted Area:</span>
+                  </label>
                   <strong id="landDocNetSqFt">0.00 Sq. Ft.</strong>
                 </div>
               </div>
@@ -179,7 +197,16 @@
                   ></select>
                 </div>
                 <div class="val-converted">
-                  <span>Converted Area:</span>
+                  <label class="val-tick-wrap">
+                    <input
+                      type="radio"
+                      name="landAreaChoice"
+                      value="visitNet"
+                      class="val-tick-input"
+                      aria-label="Select Visit Net Area"
+                    />
+                    <span>Converted Area:</span>
+                  </label>
                   <strong id="landVisitNetSqFt">0.00 Sq. Ft.</strong>
                 </div>
               </div>
@@ -219,33 +246,29 @@
 
             <div class="val-section">
               <div class="val-section-head">
-                <span class="val-section-title">4. Final Land Valuation</span>
+                <span class="val-section-title">4. Final Valuation</span>
+                <button
+                  id="landDownloadBtn"
+                  class="download-btn"
+                  type="button"
+                  title="Download Land Valuation as JPG"
+                >
+                  Download JPG
+                </button>
               </div>
 
-              <div class="val-final-inputs">
-                <div class="val-field">
-                  <label for="landAdoptedRate" class="val-label">Adopted Rate (₹ / Sq. Ft.)</label>
-                  <div class="price-input-wrap">
-                    <span class="currency-prefix">₹</span>
-                    <input
-                      id="landAdoptedRate"
-                      type="number"
-                      min="0"
-                      step="any"
-                      placeholder="0"
-                      class="cell-input"
-                    />
-                  </div>
-                </div>
-
-                <div class="val-field">
-                  <label for="landSelectedAreaType" class="val-label">Select Area</label>
-                  <select id="landSelectedAreaType" class="val-unit-select val-full-select">
-                    <option value="">-- Select Area --</option>
-                    <option value="docNet">Document Net</option>
-                    <option value="docGross">Document Gross</option>
-                    <option value="visitNet">Visit Net</option>
-                  </select>
+              <div class="val-field">
+                <label for="landAdoptedRate" class="val-label">Adopted Rate (₹ / Sq. Ft.)</label>
+                <div class="price-input-wrap">
+                  <span class="currency-prefix">₹</span>
+                  <input
+                    id="landAdoptedRate"
+                    type="number"
+                    min="0"
+                    step="any"
+                    placeholder="0"
+                    class="cell-input"
+                  />
                 </div>
               </div>
 
@@ -259,7 +282,7 @@
                   <strong id="landFinalAdoptedRate">₹ 0.00</strong>
                 </div>
                 <div class="floor-result val-final-total">
-                  <span class="floor-result-label">Final Land Valuation</span>
+                  <span class="floor-result-label">Final Valuation</span>
                   <strong id="landFinalValuation" class="floor-result-value">₹ 0.00</strong>
                 </div>
               </div>
@@ -359,7 +382,7 @@
 
               <div class="val-field">
                 <label for="bungalowDocArea" class="val-label">Document Construction Area</label>
-                <div class="val-input-row">
+                <div class="val-input-tri-row">
                   <input
                     id="bungalowDocArea"
                     type="number"
@@ -373,12 +396,12 @@
                     class="val-unit-select"
                     aria-label="Document Construction Area unit"
                   ></select>
+                  <select
+                    id="bungalowDocAreaType"
+                    class="val-unit-select"
+                    aria-label="Document Area Type"
+                  ></select>
                 </div>
-              </div>
-
-              <div class="val-field">
-                <label for="bungalowDocAreaType" class="val-label">Document Area Type</label>
-                <select id="bungalowDocAreaType" class="val-unit-select val-full-select"></select>
               </div>
 
               <div class="val-breakdown-grid">
@@ -683,6 +706,14 @@
             <div class="val-section">
               <div class="val-section-head">
                 <span class="val-section-title">9. Final Valuation</span>
+                <button
+                  id="bungalowDownloadBtn"
+                  class="download-btn"
+                  type="button"
+                  title="Download Residential Bunglow Valuation as JPG"
+                >
+                  Download JPG
+                </button>
               </div>
 
               <div class="val-summary">
@@ -703,7 +734,7 @@
                   <strong id="bungalowFinalAmenities">₹ 0.00</strong>
                 </div>
                 <div class="floor-result val-final-total">
-                  <span class="floor-result-label">Total Residential Valuation</span>
+                  <span class="floor-result-label">Total  Valuation</span>
                   <strong id="bungalowFinalTotal" class="floor-result-value">₹ 0.00</strong>
                 </div>
               </div>
@@ -768,8 +799,8 @@
               </div>
 
               <div class="val-field">
-                <label for="officeDocArea" class="val-label">Documented Area (CA)</label>
-                <div class="val-input-row">
+                <label for="officeDocArea" class="val-label">Documented Area</label>
+                <div class="val-input-tri-row">
                   <input
                     id="officeDocArea"
                     type="number"
@@ -783,20 +814,52 @@
                     class="val-unit-select"
                     aria-label="Documented Area unit"
                   ></select>
+                  <select
+                    id="officeDocAreaType"
+                    class="val-unit-select"
+                    aria-label="Documented Area Type"
+                  ></select>
                 </div>
               </div>
 
               <div class="val-breakdown-grid">
                 <div class="val-breakdown-item">
-                  <span>Doc CA</span>
+                  <label class="val-tick-wrap">
+                    <input
+                      type="radio"
+                      name="officeInquiryAreaChoice"
+                      value="docCA"
+                      class="val-tick-input"
+                      aria-label="Select Documented CA"
+                    />
+                    <span>Doc CA</span>
+                  </label>
                   <strong id="officeDocCA">0.00 Sq. Ft.</strong>
                 </div>
                 <div class="val-breakdown-item">
-                  <span>Doc BUA</span>
+                  <label class="val-tick-wrap">
+                    <input
+                      type="radio"
+                      name="officeInquiryAreaChoice"
+                      value="docBUA"
+                      class="val-tick-input"
+                      aria-label="Select Documented BUA"
+                    />
+                    <span>Doc BUA</span>
+                  </label>
                   <strong id="officeDocBUA">0.00 Sq. Ft.</strong>
                 </div>
                 <div class="val-breakdown-item">
-                  <span>Doc SBUA</span>
+                  <label class="val-tick-wrap">
+                    <input
+                      type="radio"
+                      name="officeInquiryAreaChoice"
+                      value="docSBUA"
+                      class="val-tick-input"
+                      aria-label="Select Documented SBUA"
+                    />
+                    <span>Doc SBUA</span>
+                  </label>
                   <strong id="officeDocSBUA">0.00 Sq. Ft.</strong>
                 </div>
               </div>
@@ -804,24 +867,67 @@
 
             <div class="val-section">
               <div class="val-section-head">
-                <span class="val-section-title">4. Visited Area</span>
+                <span class="val-section-title">3. Visited Area</span>
               </div>
 
-              <div class="val-field">
-                <label for="officeVisitArea" class="val-label">Visited Area (CA) (Sq. Ft.)</label>
-                <input
-                  id="officeVisitArea"
-                  type="number"
-                  min="0"
-                  step="any"
-                  placeholder="0"
-                  class="cell-input"
-                />
+              <div class="val-final-inputs">
+                <div class="val-field">
+                  <label for="officeVisitArea" class="val-label">Visited Area (Sq. Ft.)</label>
+                  <input
+                    id="officeVisitArea"
+                    type="number"
+                    min="0"
+                    step="any"
+                    placeholder="0"
+                    class="cell-input"
+                  />
+                </div>
+                <div class="val-field">
+                  <label for="officeVisitAreaType" class="val-label">Visited Area Type</label>
+                  <select id="officeVisitAreaType" class="val-unit-select val-full-select"></select>
+                </div>
               </div>
 
-              <div class="val-converted">
-                <span>Visited CA:</span>
-                <strong id="officeVisitCA">0.00 Sq. Ft.</strong>
+              <div class="val-breakdown-grid">
+                <div class="val-breakdown-item">
+                  <label class="val-tick-wrap">
+                    <input
+                      type="radio"
+                      name="officeInquiryAreaChoice"
+                      value="visitCA"
+                      class="val-tick-input"
+                      aria-label="Select Visited CA"
+                    />
+                    <span>Visited CA</span>
+                  </label>
+                  <strong id="officeVisitCA">0.00 Sq. Ft.</strong>
+                </div>
+                <div class="val-breakdown-item">
+                  <label class="val-tick-wrap">
+                    <input
+                      type="radio"
+                      name="officeInquiryAreaChoice"
+                      value="visitBUA"
+                      class="val-tick-input"
+                      aria-label="Select Visited BUA"
+                    />
+                    <span>Visited BUA</span>
+                  </label>
+                  <strong id="officeVisitBUA">0.00 Sq. Ft.</strong>
+                </div>
+                <div class="val-breakdown-item">
+                  <label class="val-tick-wrap">
+                    <input
+                      type="radio"
+                      name="officeInquiryAreaChoice"
+                      value="visitSBUA"
+                      class="val-tick-input"
+                      aria-label="Select Visited SBUA"
+                    />
+                    <span>Visited SBUA</span>
+                  </label>
+                  <strong id="officeVisitSBUA">0.00 Sq. Ft.</strong>
+                </div>
               </div>
             </div>
 
@@ -830,37 +936,19 @@
                 <span class="val-section-title">4. Inquiry</span>
               </div>
 
-              <div class="val-field">
-                <label for="officeInquiryOption" class="val-label">Select Inquiry Option</label>
-                <select id="officeInquiryOption" class="val-unit-select val-full-select">
-                  <option value="">-- Select Option --</option>
-                  <option value="unit_value">Option 1 - Unit Value</option>
-                  <option value="sqft_value">Option 2 - Sq. Ft. Value</option>
-                </select>
-              </div>
-
-              <div id="officeInquiryOpt1" class="val-subpanel hidden">
-                <div class="val-final-inputs">
-                  <div class="val-field">
-                    <label for="officeUnitValueInput" class="val-label">Unit Value (₹)</label>
-                    <div class="price-input-wrap">
-                      <span class="currency-prefix">₹</span>
-                      <input
-                        id="officeUnitValueInput"
-                        type="number"
-                        min="0"
-                        step="any"
-                        placeholder="0"
-                        class="cell-input"
-                      />
-                    </div>
-                  </div>
-                  <div class="val-field">
-                    <label for="officeInquiryAreaSelect" class="val-label">Select Area</label>
-                    <select
-                      id="officeInquiryAreaSelect"
-                      class="val-unit-select val-full-select"
-                    ></select>
+              <div id="officeInquiryOpt1" class="val-subpanel">
+                <div class="val-field">
+                  <label for="officeUnitValueInput" class="val-label">Unit Value (₹)</label>
+                  <div class="price-input-wrap">
+                    <span class="currency-prefix">₹</span>
+                    <input
+                      id="officeUnitValueInput"
+                      type="number"
+                      min="0"
+                      step="any"
+                      placeholder="0"
+                      class="cell-input"
+                    />
                   </div>
                 </div>
                 <div class="val-summary">
@@ -873,65 +961,79 @@
                     <strong id="officeOpt1SelectedArea">0.00</strong>
                   </div>
                   <div class="val-summary-row val-summary-highlight">
-                    <span>Amount (₹ / Sq. Ft.)</span>
+                    <span>Item Rate (₹ / Sq. Ft.)</span>
                     <strong id="officeOpt1Amount">₹ 0.00</strong>
                   </div>
                 </div>
               </div>
 
-              <div id="officeInquiryOpt2" class="val-subpanel hidden">
+              <div id="officeInquiryOpt2" class="val-subpanel">
                 <div class="val-field">
-                  <label for="officeRatePerSqFtInput" class="val-label">
-                    Rate Per Sq. Ft. (₹)
-                  </label>
-                  <div class="price-input-wrap">
-                    <span class="currency-prefix">₹</span>
-                    <input
-                      id="officeRatePerSqFtInput"
-                      type="number"
-                      min="0"
-                      step="any"
-                      placeholder="0"
-                      class="cell-input"
-                    />
+                  <label for="officeRatePerSqFtInput" class="val-label">Rate</label>
+                  <div class="val-input-tri-row">
+                    <div class="price-input-wrap">
+                      <span class="currency-prefix">₹</span>
+                      <input
+                        id="officeRatePerSqFtInput"
+                        type="number"
+                        min="0"
+                        step="any"
+                        placeholder="0"
+                        class="cell-input"
+                      />
+                    </div>
+                    <select
+                      id="officeRateUnit"
+                      class="val-unit-select"
+                      aria-label="Rate unit"
+                    ></select>
+                    <select
+                      id="officeRateAreaType"
+                      class="val-unit-select"
+                      aria-label="Rate Area Type"
+                    ></select>
+                  </div>
+                </div>
+                <div class="val-breakdown-grid">
+                  <div class="val-breakdown-item">
+                    <span>Rate CA</span>
+                    <strong id="officeOpt2RateCA">₹ 0.00</strong>
+                  </div>
+                  <div class="val-breakdown-item">
+                    <span>Rate BUA</span>
+                    <strong id="officeOpt2RateBUA">₹ 0.00</strong>
+                  </div>
+                  <div class="val-breakdown-item">
+                    <span>Rate SBUA</span>
+                    <strong id="officeOpt2RateSBUA">₹ 0.00</strong>
                   </div>
                 </div>
                 <div class="val-summary">
                   <div class="val-summary-row val-summary-highlight">
-                    <span>Amount (₹ / Sq. Ft.)</span>
+                    <span>Item Rate (₹ / Sq. Ft.)</span>
                     <strong id="officeOpt2Amount">₹ 0.00</strong>
                   </div>
                 </div>
-              </div>
-
-              <div class="val-summary-row val-summary-highlight">
-                <span>Selected Inquiry Amount (₹ / Sq. Ft.)</span>
-                <strong id="officeSelectedInquiryAmount">₹ 0.00</strong>
               </div>
             </div>
 
             <div class="val-section">
               <div class="val-section-head">
-                <span class="val-section-title">5. Cost</span>
+                <span class="val-section-title">5. Rate Adopted</span>
               </div>
 
               <div class="val-field">
-                <label for="officeCostAreaSelect" class="val-label">Select Area (Sq. Ft.)</label>
-                <select id="officeCostAreaSelect" class="val-unit-select val-full-select"></select>
-              </div>
-
-              <div class="val-summary">
-                <div class="val-summary-row">
-                  <span>Selected Area (Sq. Ft.)</span>
-                  <strong id="officeCostSelectedArea">0.00</strong>
-                </div>
-                <div class="val-summary-row">
-                  <span>Inquiry Amount (₹ / Sq. Ft.)</span>
-                  <strong id="officeCostInquiryAmount">₹ 0.00</strong>
-                </div>
-                <div class="val-summary-row val-summary-highlight">
-                  <span>Cost (₹)</span>
-                  <strong id="officeCostOut">₹ 0.00</strong>
+                <label for="officeCostRateInput" class="val-label">Adopted Rate (₹ / Sq. Ft.)</label>
+                <div class="price-input-wrap">
+                  <span class="currency-prefix">₹</span>
+                  <input
+                    id="officeCostRateInput"
+                    type="number"
+                    min="0"
+                    step="any"
+                    placeholder="0"
+                    class="cell-input"
+                  />
                 </div>
               </div>
             </div>
@@ -960,19 +1062,27 @@
             <div class="val-section">
               <div class="val-section-head">
                 <span class="val-section-title">7. Final Valuation</span>
+                <button
+                  id="officeDownloadBtn"
+                  class="download-btn"
+                  type="button"
+                  title="Download Residential Flat/Office Valuation as JPG"
+                >
+                  Download JPG
+                </button>
               </div>
 
               <div class="val-summary">
                 <div class="val-summary-row">
-                  <span>Cost (₹)</span>
+                  <span>Value <small id="officeFinalCostCalc">(0.00 * 0.00)</small></span>
                   <strong id="officeFinalCost">₹ 0.00</strong>
                 </div>
                 <div class="val-summary-row">
-                  <span>Amenities (₹)</span>
+                  <span>Amenities</span>
                   <strong id="officeFinalAmenities">₹ 0.00</strong>
                 </div>
                 <div class="floor-result val-final-total">
-                  <span class="floor-result-label">Final Office Valuation</span>
+                  <span class="floor-result-label">Final Valuation</span>
                   <strong id="officeFinalTotal" class="floor-result-value">₹ 0.00</strong>
                 </div>
               </div>
