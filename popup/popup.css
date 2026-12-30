@@ -513,6 +513,12 @@ tbody td:first-child {
   border-bottom: none;
 }
 
+.val-divider {
+  border: none;
+  border-top: 1px solid #e2e8f0;
+  margin: 4px 0;
+}
+
 .val-section-head {
   display: flex;
   align-items: center;
@@ -672,6 +678,47 @@ tbody td:first-child {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: #0f172a;
+}
+
+.val-tick-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.val-tick-input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  border: 1.5px solid #94a3b8;
+  border-radius: 4px;
+  background: #ffffff;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.val-tick-input:hover {
+  border-color: #2563eb;
+}
+
+.val-tick-input:checked {
+  border-color: #2563eb;
+  background: #2563eb;
+}
+
+.val-tick-input:checked::after {
+  content: "";
+  width: 4px;
+  height: 8px;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg) translate(-0.5px, -0.5px);
 }
 
 .val-subpanel {

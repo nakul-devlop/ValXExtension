@@ -478,6 +478,12 @@ function initLandValuation() {
 const bungalowClearBtn = document.getElementById("bungalowClearBtn");
 const bungalowMultBUAInput = document.getElementById("bungalowMultBUA");
 const bungalowMultSBUAInput = document.getElementById("bungalowMultSBUA");
+const bungalowDocLandAreaInput = document.getElementById("bungalowDocLandArea");
+const bungalowDocLandUnitSelect = document.getElementById("bungalowDocLandUnit");
+const bungalowDocLandSqFtEl = document.getElementById("bungalowDocLandSqFt");
+const bungalowVisitLandAreaInput = document.getElementById("bungalowVisitLandArea");
+const bungalowVisitLandUnitSelect = document.getElementById("bungalowVisitLandUnit");
+const bungalowVisitLandSqFtEl = document.getElementById("bungalowVisitLandSqFt");
 const bungalowDocAreaInput = document.getElementById("bungalowDocArea");
 const bungalowDocUnitSelect = document.getElementById("bungalowDocUnit");
 const bungalowDocAreaTypeSelect = document.getElementById("bungalowDocAreaType");
@@ -490,25 +496,29 @@ const bungalowVisitCAEl = document.getElementById("bungalowVisitCA");
 const bungalowVisitBUAEl = document.getElementById("bungalowVisitBUA");
 const bungalowVisitSBUAEl = document.getElementById("bungalowVisitSBUA");
 const bungalowConstructionRateInput = document.getElementById("bungalowConstructionRate");
-const bungalowConstructionAreaSelect = document.getElementById("bungalowConstructionAreaSelect");
 const bungalowConstSelectedAreaEl = document.getElementById("bungalowConstSelectedArea");
 const bungalowConstRateOutEl = document.getElementById("bungalowConstRateOut");
 const bungalowConstValuationOutEl = document.getElementById("bungalowConstValuationOut");
-const bungalowInquiryOptionSelect = document.getElementById("bungalowInquiryOption");
-const bungalowInquiryOpt1El = document.getElementById("bungalowInquiryOpt1");
-const bungalowInquiryOpt2El = document.getElementById("bungalowInquiryOpt2");
 const bungalowUnitValueInput = document.getElementById("bungalowUnitValueInput");
 const bungalowOpt1ConstValEl = document.getElementById("bungalowOpt1ConstVal");
 const bungalowOpt1UnitValEl = document.getElementById("bungalowOpt1UnitVal");
 const bungalowOpt1LandAmountEl = document.getElementById("bungalowOpt1LandAmount");
+const bungalowOpt1DerivedRateEl = document.getElementById("bungalowOpt1DerivedRate");
 const bungalowLandRateInput = document.getElementById("bungalowLandRateInput");
-const bungalowInquiryAreaSelect = document.getElementById("bungalowInquiryAreaSelect");
-const bungalowOpt2SelectedAreaEl = document.getElementById("bungalowOpt2SelectedArea");
-const bungalowOpt2LandRateEl = document.getElementById("bungalowOpt2LandRate");
-const bungalowOpt2LandValueEl = document.getElementById("bungalowOpt2LandValue");
-const bungalowSelectedInquiryValueEl = document.getElementById("bungalowSelectedInquiryValue");
+const bungalowLandRateUnitSelect = document.getElementById("bungalowLandRateUnit");
+const bungalowLandRateSqFtEl = document.getElementById("bungalowLandRateSqFt");
+const bungalowRateAdoptedInput = document.getElementById("bungalowRateAdoptedInput");
+const bungalowLandAreaRadios = document.querySelectorAll('input[name="bungalowLandAreaChoice"]');
+const bungalowBuaRadios = document.querySelectorAll('input[name="bungalowBuaChoice"]');
 const bungalowAmenitiesInput = document.getElementById("bungalowAmenitiesInput");
+const bungalowTempAreaInput = document.getElementById("bungalowTempArea");
+const bungalowTempRateInput = document.getElementById("bungalowTempRate");
+const bungalowTempValueEl = document.getElementById("bungalowTempValue");
+const bungalowFinalLandCalcEl = document.getElementById("bungalowFinalLandCalc");
+const bungalowFinalConstCalcEl = document.getElementById("bungalowFinalConstCalc");
 const bungalowFinalConstCostEl = document.getElementById("bungalowFinalConstCost");
+const bungalowFinalTempCalcEl = document.getElementById("bungalowFinalTempCalc");
+const bungalowFinalTempValEl = document.getElementById("bungalowFinalTempVal");
 const bungalowFinalInquiryValEl = document.getElementById("bungalowFinalInquiryVal");
 const bungalowFinalAmenitiesEl = document.getElementById("bungalowFinalAmenities");
 const bungalowFinalTotalEl = document.getElementById("bungalowFinalTotal");
@@ -519,25 +529,19 @@ const AREA_BREAKDOWN_TYPES = [
   { key: "superbuiltup", label: "Super Built-up Area (SBUA)" }
 ];
 
-const BUNGALOW_AREA_OPTIONS = [
-  { key: "", label: "-- Select Area --" },
-  { key: "docCA", label: "Document CA" },
-  { key: "docBUA", label: "Document BUA" },
-  { key: "docSBUA", label: "Document SBUA" },
-  { key: "visitCA", label: "Visited CA" },
-  { key: "visitBUA", label: "Visited BUA" },
-  { key: "visitSBUA", label: "Visited SBUA" }
-];
-
 const bungalowState = {
+  docLandArea: 0,
+  visitLandArea: 0,
   docCA: 0,
   docBUA: 0,
   docSBUA: 0,
   visitCA: 0,
   visitBUA: 0,
   visitSBUA: 0,
+  selectedConstructionAreaKey: "",
+  selectedInquiryAreaKey: "",
   constructionValuation: 0,
-  selectedInquiryValue: 0
+  adoptedLandValue: 0
 };
 
 function populateSelectOptions(selectEl, options, defaultValue) {
@@ -572,52 +576,73 @@ function computeAreaBreakdown(areaInSqFt, areaType, multipliers) {
 }
 
 function recalculateBungalowFinal() {
-  const constructionCost = bungalowState.constructionValuation;
-  const inquiryValue = bungalowState.selectedInquiryValue;
-  const amenities = parseNonNegativeNumber(bungalowAmenitiesInput.value);
-  const total = constructionCost + inquiryValue + amenities;
+  const landAreaKey = bungalowState.selectedInquiryAreaKey;
+  const selectedLandArea = landAreaKey ? bungalowState[landAreaKey] || 0 : 0;
+  const adoptedRate = parseNonNegativeNumber(bungalowRateAdoptedInput.value);
+  const landValue = bungalowState.adoptedLandValue;
 
+  const constAreaKey = bungalowState.selectedConstructionAreaKey;
+  const selectedConstArea = constAreaKey ? bungalowState[constAreaKey] || 0 : 0;
+  const constRate = parseNonNegativeNumber(bungalowConstructionRateInput.value);
+  const constructionCost = bungalowState.constructionValuation;
+
+  const tempArea = parseNonNegativeNumber(bungalowTempAreaInput.value);
+  const tempRate = parseNonNegativeNumber(bungalowTempRateInput.value);
+  const tempValue = tempArea * tempRate;
+  bungalowTempValueEl.textContent = `₹ ${formatIndianCurrencyNumber(tempValue)}`;
+
+  const amenities = parseNonNegativeNumber(bungalowAmenitiesInput.value);
+  const total = constructionCost + landValue + tempValue + amenities;
+
+  bungalowFinalLandCalcEl.textContent = `(${formatIndianCurrencyNumber(selectedLandArea)} * ${formatIndianCurrencyNumber(adoptedRate)})`;
+  bungalowFinalInquiryValEl.textContent = `₹ ${formatIndianCurrencyNumber(landValue)}`;
+  bungalowFinalConstCalcEl.textContent = `(${formatIndianCurrencyNumber(selectedConstArea)} * ${formatIndianCurrencyNumber(constRate)})`;
   bungalowFinalConstCostEl.textContent = `₹ ${formatIndianCurrencyNumber(constructionCost)}`;
-  bungalowFinalInquiryValEl.textContent = `₹ ${formatIndianCurrencyNumber(inquiryValue)}`;
+  bungalowFinalTempCalcEl.textContent = `(${formatIndianCurrencyNumber(tempArea)} * ${formatIndianCurrencyNumber(tempRate)})`;
+  bungalowFinalTempValEl.textContent = `₹ ${formatIndianCurrencyNumber(tempValue)}`;
   bungalowFinalAmenitiesEl.textContent = `₹ ${formatIndianCurrencyNumber(amenities)}`;
   bungalowFinalTotalEl.textContent = `₹ ${formatIndianCurrencyNumber(total)}`;
 }
 
-function recalculateBungalowInquiry() {
-  const option = bungalowInquiryOptionSelect.value;
-  bungalowInquiryOpt1El.classList.toggle("hidden", option !== "unit_value");
-  bungalowInquiryOpt2El.classList.toggle("hidden", option !== "land_rate");
+function recalculateBungalowRateAdopted() {
+  const areaKey = bungalowState.selectedInquiryAreaKey;
+  const selectedArea = areaKey ? bungalowState[areaKey] || 0 : 0;
+  const adoptedRate = parseNonNegativeNumber(bungalowRateAdoptedInput.value);
+  const adoptedLandValue = selectedArea * adoptedRate;
 
-  let selectedInquiryValue = 0;
-
-  if (option === "unit_value") {
-    const unitValue = parseNonNegativeNumber(bungalowUnitValueInput.value);
-    const landAmount = unitValue - bungalowState.constructionValuation;
-    const isNegative = landAmount < 0;
-    bungalowOpt1ConstValEl.textContent = `₹ ${formatIndianCurrencyNumber(bungalowState.constructionValuation)}`;
-    bungalowOpt1UnitValEl.textContent = `₹ ${formatIndianCurrencyNumber(unitValue)}`;
-    bungalowOpt1LandAmountEl.textContent = isNegative
-      ? "NA"
-      : `₹ ${formatIndianCurrencyNumber(landAmount)}`;
-    selectedInquiryValue = isNegative ? 0 : landAmount;
-  } else if (option === "land_rate") {
-    const areaKey = bungalowInquiryAreaSelect.value;
-    const selectedArea = areaKey ? bungalowState[areaKey] || 0 : 0;
-    const landRate = parseNonNegativeNumber(bungalowLandRateInput.value);
-    const landValue = selectedArea * landRate;
-    bungalowOpt2SelectedAreaEl.textContent = formatIndianCurrencyNumber(selectedArea);
-    bungalowOpt2LandRateEl.textContent = `₹ ${formatIndianCurrencyNumber(landRate)}`;
-    bungalowOpt2LandValueEl.textContent = `₹ ${formatIndianCurrencyNumber(landValue)}`;
-    selectedInquiryValue = landValue;
-  }
-
-  bungalowState.selectedInquiryValue = selectedInquiryValue;
-  bungalowSelectedInquiryValueEl.textContent = `₹ ${formatIndianCurrencyNumber(selectedInquiryValue)}`;
+  bungalowState.adoptedLandValue = adoptedLandValue;
   recalculateBungalowFinal();
 }
 
+function recalculateBungalowInquiry() {
+  const areaKey = bungalowState.selectedInquiryAreaKey;
+  const selectedArea = areaKey ? bungalowState[areaKey] || 0 : 0;
+
+  const unitValue = parseNonNegativeNumber(bungalowUnitValueInput.value);
+  const landAmount = unitValue - bungalowState.constructionValuation;
+  const isNegative = landAmount < 0;
+  bungalowOpt1ConstValEl.textContent = `₹ ${formatIndianCurrencyNumber(bungalowState.constructionValuation)}`;
+  bungalowOpt1UnitValEl.textContent = `₹ ${formatIndianCurrencyNumber(unitValue)}`;
+  bungalowOpt1LandAmountEl.textContent = isNegative
+    ? "NA"
+    : `₹ ${formatIndianCurrencyNumber(landAmount)}`;
+  let derivedRate = 0;
+  if (isNegative) {
+    bungalowOpt1DerivedRateEl.textContent = "NA";
+  } else {
+    derivedRate = selectedArea > 0 ? landAmount / selectedArea : 0;
+    bungalowOpt1DerivedRateEl.textContent = `₹ ${formatIndianCurrencyNumber(derivedRate)}`;
+  }
+
+  const rawLandRate = parseNonNegativeNumber(bungalowLandRateInput.value);
+  const landRate = convertRateToSqFt(rawLandRate, bungalowLandRateUnitSelect.value);
+  bungalowLandRateSqFtEl.textContent = `₹ ${formatIndianCurrencyNumber(landRate)} / Sq. Ft.`;
+
+  recalculateBungalowRateAdopted();
+}
+
 function recalculateBungalowConstructionCost() {
-  const areaKey = bungalowConstructionAreaSelect.value;
+  const areaKey = bungalowState.selectedConstructionAreaKey;
   const selectedArea = areaKey ? bungalowState[areaKey] || 0 : 0;
   const rate = parseNonNegativeNumber(bungalowConstructionRateInput.value);
   const valuation = selectedArea * rate;
@@ -663,7 +688,33 @@ function recalculateBungalowVisitedArea() {
   bungalowVisitSBUAEl.textContent = `${formatIndianCurrencyNumber(breakdown.sbua)} Sq. Ft.`;
 }
 
+const bungalowLandAreaFields = [
+  {
+    key: "docLandArea",
+    areaInput: bungalowDocLandAreaInput,
+    unitSelect: bungalowDocLandUnitSelect,
+    outputEl: bungalowDocLandSqFtEl
+  },
+  {
+    key: "visitLandArea",
+    areaInput: bungalowVisitLandAreaInput,
+    unitSelect: bungalowVisitLandUnitSelect,
+    outputEl: bungalowVisitLandSqFtEl
+  }
+];
+
+function updateBungalowLandAreaField(field) {
+  const area = parseNonNegativeNumber(field.areaInput.value);
+  const converted = convertAreaToSqFt(area, field.unitSelect.value);
+  bungalowState[field.key] = converted;
+  field.outputEl.textContent = `${formatIndianCurrencyNumber(converted)} Sq. Ft.`;
+  recalculateBungalowInquiry();
+}
+
 function recalculateAllBungalowAreas() {
+  for (const field of bungalowLandAreaFields) {
+    updateBungalowLandAreaField(field);
+  }
   recalculateBungalowDocumentedArea();
   recalculateBungalowVisitedArea();
   recalculateBungalowConstructionCost();
@@ -672,28 +723,42 @@ function recalculateAllBungalowAreas() {
 function resetBungalowValuation() {
   bungalowMultBUAInput.value = "1.2";
   bungalowMultSBUAInput.value = "1.5";
+  for (const field of bungalowLandAreaFields) {
+    field.areaInput.value = "";
+    field.unitSelect.value = "sq_ft";
+  }
   bungalowDocAreaInput.value = "";
   bungalowDocUnitSelect.value = "sq_ft";
   bungalowDocAreaTypeSelect.value = "carpet";
   bungalowVisitAreaInput.value = "";
-  bungalowVisitAreaTypeSelect.value = "carpet";
+  bungalowVisitAreaTypeSelect.value = "builtup";
   bungalowConstructionRateInput.value = "";
-  bungalowConstructionAreaSelect.value = "";
-  bungalowInquiryOptionSelect.value = "";
+  bungalowState.selectedConstructionAreaKey = "";
   bungalowUnitValueInput.value = "";
   bungalowLandRateInput.value = "";
-  bungalowInquiryAreaSelect.value = "";
+  bungalowLandRateUnitSelect.value = "sq_ft";
+  bungalowState.selectedInquiryAreaKey = "";
+  bungalowRateAdoptedInput.value = "";
+  bungalowTempAreaInput.value = "";
+  bungalowTempRateInput.value = "";
+  for (const radio of [...bungalowLandAreaRadios, ...bungalowBuaRadios]) {
+    radio.checked = false;
+  }
   bungalowAmenitiesInput.value = "";
 
   recalculateAllBungalowAreas();
 }
 
 function initBungalowValuation() {
+  for (const field of bungalowLandAreaFields) {
+    populateValuationUnitSelect(field.unitSelect, "sq_ft");
+    field.areaInput.addEventListener("input", () => updateBungalowLandAreaField(field));
+    field.unitSelect.addEventListener("change", () => updateBungalowLandAreaField(field));
+  }
   populateValuationUnitSelect(bungalowDocUnitSelect, "sq_ft");
+  populateValuationUnitSelect(bungalowLandRateUnitSelect, "sq_ft");
   populateSelectOptions(bungalowDocAreaTypeSelect, AREA_BREAKDOWN_TYPES, "carpet");
-  populateSelectOptions(bungalowVisitAreaTypeSelect, AREA_BREAKDOWN_TYPES, "carpet");
-  populateSelectOptions(bungalowConstructionAreaSelect, BUNGALOW_AREA_OPTIONS, "");
-  populateSelectOptions(bungalowInquiryAreaSelect, BUNGALOW_AREA_OPTIONS, "");
+  populateSelectOptions(bungalowVisitAreaTypeSelect, AREA_BREAKDOWN_TYPES, "builtup");
 
   bungalowMultBUAInput.addEventListener("input", recalculateAllBungalowAreas);
   bungalowMultSBUAInput.addEventListener("input", recalculateAllBungalowAreas);
@@ -714,14 +779,32 @@ function initBungalowValuation() {
   bungalowVisitAreaTypeSelect.addEventListener("change", onVisitChange);
 
   bungalowConstructionRateInput.addEventListener("input", recalculateBungalowConstructionCost);
-  bungalowConstructionAreaSelect.addEventListener("change", recalculateBungalowConstructionCost);
 
-  bungalowInquiryOptionSelect.addEventListener("change", recalculateBungalowInquiry);
+  for (const radio of bungalowBuaRadios) {
+    radio.addEventListener("change", () => {
+      if (!radio.checked) return;
+      bungalowState.selectedConstructionAreaKey = radio.value;
+      recalculateBungalowConstructionCost();
+    });
+  }
+
   bungalowUnitValueInput.addEventListener("input", recalculateBungalowInquiry);
   bungalowLandRateInput.addEventListener("input", recalculateBungalowInquiry);
-  bungalowInquiryAreaSelect.addEventListener("change", recalculateBungalowInquiry);
+  bungalowLandRateUnitSelect.addEventListener("change", recalculateBungalowInquiry);
+
+  for (const radio of bungalowLandAreaRadios) {
+    radio.addEventListener("change", () => {
+      if (!radio.checked) return;
+      bungalowState.selectedInquiryAreaKey = radio.value;
+      recalculateBungalowInquiry();
+    });
+  }
+
+  bungalowRateAdoptedInput.addEventListener("input", recalculateBungalowRateAdopted);
 
   bungalowAmenitiesInput.addEventListener("input", recalculateBungalowFinal);
+  bungalowTempAreaInput.addEventListener("input", recalculateBungalowFinal);
+  bungalowTempRateInput.addEventListener("input", recalculateBungalowFinal);
   bungalowClearBtn.addEventListener("click", resetBungalowValuation);
 
   resetBungalowValuation();
